@@ -1,36 +1,47 @@
-schema_version: "1"
+---
 name: estudio-repos-web
-version: "0.1.0"
-description: |
-  Analiza estructuras HTML/CSS y animaciones de webs clonadas sin romper sus estilos.
-  Esta skill está diseñada para examinar y comprender la estructura visual y de estilos
-  de websites clonados, asegurando que se mantienen intactos los diseños originales
-  mientras se analizan sus componentes HTML, CSS y animaciones.
-category: dev
-tags: [html, css, animations, web-analysis, cloning]
-author: ""
+description: Analiza estructuras HTML/CSS y animaciones de webs clonadas sin romper sus estilos, documentando componentes, selectores y comportamiento visual.
+whenToUse: Activar cuando haya que examinar una web clonada, comprender su HTML, CSS o animaciones, documentar su estructura visual o preparar cambios sin alterar el diseño original.
+---
 
-# Skill: estudio-repos-web
-# Descripción: Analiza estructuras HTML/CSS y animaciones de webs clonadas sin romper sus estilos
-#
-# Esta skill está diseñada para examinadores y desarrolladores que necesitan
-# comprender y analizar la estructura HTML, CSS y animaciones de websites clonados
-# manteniendo la integridad de los estilos originales.
-#
-# Cuándo usar esta skill:
-# - Cuando necesitas analizar la estructura HTML de un website clonado
-# - Cuando quieres inspeccionar estilos CSS sin alterar el diseño original
-# - Cuando estudias animaciones CSS/JS en websites existentes
-# - Cuando necesitas reproducir o documentar la estructura visual de un website
-#
-# Pasos para el agente:
-# 1. Examinar la estructura HTML del website clonado, identificando elementos clave
-# 2. Analizar los estilos CSS asociados, anotando selectores y propiedades importantes
-# 3. Revisar animaciones CSS/JS, anotando keyframes, timing functions y duraciones
-# 4. Documentar la estructura completa sin modificar estilos originales
-# 5. Proporcionar un resumen estructurado de los hallazgos
-#
-# Formato de respuesta hablada:
-# "He analizado la estructura HTML/CSS y animaciones de [website]. Los hallazgos clave son:
-# [puntos importantes]. La skill está lista para usar en la vista de Skills hasta
-# que la activas."
+# Objetivo
+
+Examinar y comprender la estructura visual y los estilos de una web clonada, manteniendo intactos su diseño, sus componentes y sus animaciones.
+
+# Reglas
+
+- Trabajar primero en modo lectura: no modificar HTML, CSS, JavaScript ni recursos durante el análisis.
+- No cambiar estilos globales, selectores, cascada, especificidad, orden de capas ni rutas de recursos.
+- Distinguir los hallazgos observados de las inferencias; no inventar propiedades o comportamientos.
+- Respetar los estados responsivos y documentar los breakpoints que se puedan comprobar.
+- Si el usuario pide cambios después del análisis, hacer una copia de seguridad y limitar las ediciones al alcance solicitado.
+
+# Paso a paso
+
+1. Localizar los puntos de entrada HTML, las hojas de estilo, los scripts y los recursos de la web.
+2. Examinar la estructura HTML e identificar contenedores, componentes, elementos reutilizados y puntos de anclaje.
+3. Analizar los estilos asociados: selectores, propiedades, cascada, especificidad, layout, tipografía, colores y breakpoints.
+4. Revisar las animaciones CSS y JavaScript: keyframes, duraciones, timing functions, delays, triggers y estados afectados.
+5. Comprobar que el análisis no ha modificado los archivos ni el comportamiento original.
+6. Entregar un resumen estructurado con componentes, estilos, animaciones, dependencias y riesgos de romper el diseño.
+
+# Plantillas/Código
+
+## Formato del informe
+
+```markdown
+## Estructura
+- Componentes y jerarquía principal.
+
+## Estilos
+- Selectores, layout y propiedades relevantes.
+
+## Animaciones
+- Keyframes, duración, easing y activadores.
+
+## Dependencias
+- CSS, JavaScript, fuentes, imágenes y otros recursos.
+
+## Riesgos
+- Cambios que podrían alterar el diseño y cómo evitarlos.
+```
